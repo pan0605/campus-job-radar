@@ -1,5 +1,11 @@
 # Campus Job Radar · 全专业校招 / 实习岗位雷达
 
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+![WorkBuddy Skill](https://img.shields.io/badge/WorkBuddy-Skill-00C853)
+![Zero Dependency](https://img.shields.io/badge/deps-stdlib%20only-lightgrey)
+![Data: 校招宝](https://img.shields.io/badge/data-%E6%A0%A1%E6%8B%9B%E5%AE%9D-orange)
+
 > 读简历 → 提标签 → **用户勾选确认** → 自动定可投范围 → 每日更新岗位 → 打分分级 → 跟进闭环。
 > 不限专业、不限文理工科；全部 Python 标准库，零依赖、数据只在本机。
 
@@ -11,9 +17,19 @@
 
 ### 方式 A：装进 WorkBuddy（推荐）
 
+**Windows PowerShell**
+
+```powershell
+git clone https://github.com/pan0605/campus-job-radar.git "$env:USERPROFILE\Desktop\campus-job-radar"
+Copy-Item -Recurse -Force "$env:USERPROFILE\Desktop\campus-job-radar" "$env:USERPROFILE\.workbuddy\skills\campus-job-radar"
+```
+
+**macOS / Linux**
+
 ```bash
-git clone <your-repo-url> campus-job-radar
-cp -r campus-job-radar ~/.workbuddy/skills/campus-job-radar     # Windows: %USERPROFILE%\.workbuddy\skills\
+git clone https://github.com/pan0605/campus-job-radar.git /tmp/campus-job-radar
+mkdir -p ~/.workbuddy/skills
+cp -r /tmp/campus-job-radar ~/.workbuddy/skills/campus-job-radar
 ```
 
 重启 WorkBuddy，对话里说「读我的简历，帮我建岗位雷达」即可触发。
@@ -21,8 +37,23 @@ cp -r campus-job-radar ~/.workbuddy/skills/campus-job-radar     # Windows: %USER
 ### 方式 B：纯脚本使用（任意 Agent / 本地）
 
 ```bash
-python tests/selftest.py          # 离线自测，不联网
+git clone https://github.com/pan0605/campus-job-radar.git
+cd campus-job-radar
+python tests/selftest.py          # 离线自测，不联网、不碰真实数据
 ```
+
+### 可选：接入校招宝 MCP（免 Key 只读）
+
+在 `~/.workbuddy/mcp.json` 的 `mcpServers` 中加入：
+
+```json
+"xiaozhaobao": {
+  "url": "https://xiaozhaobao.com.cn/mcp",
+  "type": "streamableHttp"
+}
+```
+
+然后在连接器管理页 → 右上角「自定义连接器」→ 点 **Trust** 启用。6 个只读工具，引用数据时须保留「数据来源：校招宝」与原样 `ref` 站内链接。
 
 ## 三步跑通
 
@@ -30,8 +61,8 @@ python tests/selftest.py          # 离线自测，不联网
 # 1. 读简历提标签（证据+置信度）
 python scripts/parse_resume.py --file resume.docx --out work/tags.json
 
-# 2. 查看并勾选标签，确认后写 work/profile.json
-python scripts/profile_select.py --tags work/tags.json --out work/profile.json --show
+# 2. 查看勾选表，按选择确认并写 work/profile.json（列表字段用分号分隔）
+python scripts/profile_select.py --tags work/tags.json --out work/profile.json --show --select "mode=intern,grad_year=2028,degree=本科,directions=机械/结构;3D打印/增材,months=2-4" --confirm
 
 # 3. 抓岗 + 筛选 + 生成工作台（或每日一键）
 python scripts/daily_update.py --dir work
