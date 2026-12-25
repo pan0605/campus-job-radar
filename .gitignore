@@ -1,0 +1,16 @@
+# 个人数据一律不提交
+*.csv
+*.html
+work/
+tags.json
+profile.json
+raw.json
+*.pdf
+*.docx
+*.png
+*.jpg
+*.jpeg
+*.log
+__pycache__/
+*.pyc
+.DS_Store

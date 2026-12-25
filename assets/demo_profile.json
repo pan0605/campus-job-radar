@@ -1,0 +1,19 @@
+{
+  "display_name": "示例求职雷达",
+  "mode": "intern",
+  "grad_year": 2027,
+  "degree": "本科",
+  "enrollment": "2023.09",
+  "status": "在读",
+  "school": "示例大学",
+  "major": "数据科学与大数据技术",
+  "availability": "1月初",
+  "months": "3-4",
+  "days_per_week": 4,
+  "cities": ["上海", "杭州", "深圳"],
+  "directions": ["数据/分析", "软件开发", "算法/AI"],
+  "skills": ["Python", "SQL", "Excel", "Power BI", "Pandas", "PyTorch", "数学建模"],
+  "exclude": ["EHS", "安全认证", "产线操作", "设备保全", "纯质检", "装配岗", "缴费", "扣证件", "异地培训"],
+  "keywords": ["数据分析", "Python", "SQL", "算法"],
+  "confirmed": true
+}
